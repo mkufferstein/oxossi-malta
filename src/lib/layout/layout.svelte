@@ -6,6 +6,7 @@
     COMPONENT_HIGHLIGHTS,
     COMPONENT_LOCATIONS,
     COMPONENT_PARAGRAPH,
+    COMPONENT_PRICE_LIST,
     COMPONENT_TRAINING,
     AssetFolder,
     FaqList,
@@ -13,6 +14,7 @@
     Highlights,
     LocationList,
     Paragraph,
+    PriceList,
     TrainingComponent
   } from '../component/index.js'
 
@@ -42,6 +44,9 @@
   {#if component?.schemaName === COMPONENT_PARAGRAPH}
     <Paragraph paragraph={component} />
   {/if}
+  {#if component?.schemaName === COMPONENT_PRICE_LIST}
+    <PriceList settings={component} priceData={passthrough?.priceData} typeData={passthrough?.typeData} />
+  {/if}
   {#if component?.schemaName === COMPONENT_TRAINING}
     <TrainingComponent settings={component}
       daysData={passthrough?.daysData}
@@ -49,5 +54,5 @@
       noticeData={passthrough?.noticeData} 
       trainingData={passthrough?.trainingData} 
       typeData={passthrough?.typeData} />
-  {/if}
+  {/if} 
 {/each}

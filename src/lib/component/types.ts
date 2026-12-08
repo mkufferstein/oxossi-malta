@@ -10,4 +10,6 @@ export const COMPONENT_LOCATIONS = 'location-list'
 
 export const COMPONENT_PARAGRAPH = 'paragraph'
 
+export const COMPONENT_PRICE_LIST = 'price-list'
+
 export const COMPONENT_TRAINING = 'training-component'

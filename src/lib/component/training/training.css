@@ -23,7 +23,7 @@
 }
 
 .dayCard > h2 {
-  color                     : var(--dark-secondary-color);
+  color                     : var(--secondary-color-dark);
   font-family               : 'Bebas Neue', sans-serif;
   font-size                 : 2rem;
 }
@@ -38,7 +38,7 @@
 }
 
 .trainingSession.changed {
-  background-color          : var(--light-accent-color);
+  background-color          : var(--accent-color-bg);
 }
 
 .trainingSession.changed:before {
@@ -95,13 +95,13 @@
 }
 
 .trainingType.workshop {
-  background-color          : var(--light-accent-color);
+  background-color          : var(--accent-color-bg);
   color                     : var(--accent-color);
 }
 
 .trainingType.festival {
   background-color          : var(--accent-color);
-  color                     : var(--light-accent-color);
+  color                     : var(--accent-color-bg);
 }
 
 .trainingTime {

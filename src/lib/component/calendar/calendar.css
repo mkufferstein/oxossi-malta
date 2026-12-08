@@ -1,0 +1,277 @@
+.calendar {
+  display           : flex;
+  flex-direction    : column;
+  gap               : 1rem;
+  padding           : 1rem;
+  max-width         : 100rem;
+  margin            : 0 auto;
+  width             : 100%;
+}
+
+/* View Toggle */
+.viewToggle {
+  display           : flex;
+  gap               : .5rem;
+  justify-content   : center;
+  margin-bottom     : .5rem;
+}
+
+.viewToggle button {
+  background        : transparent;
+  border            : .0625rem solid var(--dark-text, #333);
+  border-radius     : .5rem;
+  color             : var(--dark-text, #333);
+  cursor            : pointer;
+  font-size         : .875rem;
+  padding           : .5rem 1rem;
+  transition        : background .2s, color .2s;
+}
+
+.viewToggle button:hover {
+  background        : var(--accent-color, #e8d5b7);
+  border-color      : var(--accent-color, #e8d5b7);
+  color             : var(--dark-text, #333);
+}
+
+.viewToggle button.active {
+  background        : var(--accent-color, #e8d5b7);
+  border-color      : var(--accent-color, #e8d5b7);
+  color             : var(--dark-text, #333);
+  font-weight       : bold;
+}
+
+/* Month Navigation */
+.monthNav {
+  display           : flex;
+  align-items       : center;
+  justify-content   : space-between;
+  gap               : 1rem;
+}
+
+.monthNav h2 {
+  font-family       : 'Bebas Neue', sans-serif;
+  font-size         : 1.75rem;
+  margin            : 0;
+  text-align        : center;
+  flex              : 1;
+}
+
+.monthNav button {
+  background        : transparent;
+  border            : none;
+  cursor            : pointer;
+  font-size         : 1.5rem;
+  padding           : .5rem;
+  color             : var(--dark-text, #333);
+  transition        : color .2s;
+  display           : flex;
+  align-items       : center;
+  justify-content   : center;
+}
+
+.monthNav button:hover {
+  color             : var(--accent-color, #b8860b);
+}
+
+/* Month Grid */
+.monthGrid {
+  display           : grid;
+  grid-template-columns : repeat(7, 1fr);
+  gap               : .25rem;
+  width             : 100%;
+}
+
+.dayHeader {
+  text-align        : center;
+  font-size         : .75rem;
+  font-weight       : bold;
+  padding           : .5rem 0;
+  color             : var(--secondary-color-dark, #666);
+  text-transform    : uppercase;
+}
+
+.dayCell {
+  aspect-ratio      : 1;
+  border-radius     : .5rem;
+  display           : flex;
+  flex-direction    : column;
+  align-items       : center;
+  justify-content   : center;
+  padding           : .25rem;
+  cursor            : pointer;
+  transition        : background .2s;
+  min-height        : 4rem;
+  position          : relative;
+}
+
+.dayCell:hover {
+  background        : var(--light-bg, #f5f5f5);
+}
+
+.dayCell.otherMonth {
+  opacity           : .3;
+  cursor            : default;
+}
+
+.dayCell.otherMonth:hover {
+  background        : transparent;
+}
+
+.dayCell.today {
+  background        : var(--accent-color, #e8d5b7);
+  font-weight       : bold;
+}
+
+.dayCell.selected {
+  box-shadow        : inset 0 0 0 .125rem var(--accent-color, #b8860b);
+}
+
+.dayNumber {
+  font-size         : .875rem;
+  font-weight       : 500;
+}
+
+.dayEvents {
+  display           : flex;
+  flex-direction    : column;
+  gap               : .125rem;
+  width             : 100%;
+  overflow          : hidden;
+  margin-top        : .125rem;
+}
+
+.dayEventDot {
+  width             : 100%;
+  height            : .25rem;
+  border-radius     : .125rem;
+  overflow          : hidden;
+}
+
+.dayEventLabel {
+  font-size         : .55rem;
+  white-space       : nowrap;
+  overflow          : hidden;
+  text-overflow     : ellipsis;
+  text-align        : center;
+  line-height       : 1.1;
+  color             : var(--dark-text, #333);
+}
+
+/* Agenda View */
+.agendaView {
+  display           : flex;
+  flex-direction    : column;
+  gap               : .75rem;
+}
+
+.agendaDay {
+  background        : var(--light-bg, #f9f9f9);
+  border-radius     : .75rem;
+  padding           : 1rem;
+  box-shadow        : 0 .0625rem .25rem rgba(var(--dark-text-rgb, 0, 0, 0), 0.05);
+}
+
+.agendaDayHeader {
+  font-family       : 'Bebas Neue', sans-serif;
+  font-size         : 1.25rem;
+  color             : var(--secondary-color-dark, #666);
+  margin            : 0 0 .75rem 0;
+  padding-bottom    : .5rem;
+  border-bottom     : .0625rem solid rgba(var(--dark-text-rgb, 0, 0, 0), 0.08);
+}
+
+.agendaEvent {
+  display           : flex;
+  gap               : .75rem;
+  padding           : .5rem 0;
+  align-items       : flex-start;
+}
+
+.agendaEventTime {
+  font-size         : .875rem;
+  font-weight       : bold;
+  color             : var(--accent-color, #b8860b);
+  white-space       : nowrap;
+  min-width         : 5rem;
+}
+
+.agendaEventInfo {
+  flex              : 1;
+}
+
+.agendaEventTitle {
+  font-weight       : bold;
+  font-size         : .9375rem;
+  margin            : 0 0 .125rem 0;
+  color             : var(--dark-text, #333);
+}
+
+.agendaEventDesc {
+  font-size         : .8125rem;
+  color             : var(--secondary-color-dark, #666);
+  margin            : 0;
+}
+
+.agendaEventLocation {
+  font-size         : .75rem;
+  color             : var(--secondary-color-dark, #888);
+  margin            : .25rem 0 0 0;
+}
+
+/* Selected Day Detail */
+.selectedDayDetail {
+  background        : var(--light-bg, #f9f9f9);
+  border-radius     : .75rem;
+  padding           : 1rem;
+  margin-top        : .5rem;
+}
+
+.selectedDayDetail h3 {
+  font-family       : 'Bebas Neue', sans-serif;
+  font-size         : 1.25rem;
+  margin            : 0 0 .75rem 0;
+  color             : var(--secondary-color-dark, #666);
+}
+
+/* Responsive */
+@media (min-width: 480px) {
+  .dayCell {
+    min-height      : 5rem;
+  }
+
+  .dayNumber {
+    font-size       : 1rem;
+  }
+
+  .dayEventLabel {
+    font-size       : .625rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .calendar {
+    padding         : 2rem;
+  }
+
+  .monthNav h2 {
+    font-size       : 2rem;
+  }
+
+  .dayCell {
+    min-height      : 6rem;
+  }
+
+  .dayNumber {
+    font-size       : 1.125rem;
+  }
+
+  .dayEventLabel {
+    font-size       : .6875rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .dayCell {
+    min-height      : 7rem;
+  }
+}

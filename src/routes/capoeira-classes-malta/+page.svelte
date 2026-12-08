@@ -22,10 +22,12 @@
     faqData = data?.faqData,
     layout = data?.layout?.[0]?.data?.content?.[locale.get()],
     noticeData = data?.noticeData,
+    priceData = data?.priceData,
     seo = data?.layout?.[0]?.data?.seo?.[locale.get()],
     locationData = data?.locationData,
     trainingData = data?.trainingData,
     typeData = data?.typeData
+
 </script>
 
 <Seo schema={faqPageSchema(faqData, layout)} settings={seo} />
@@ -34,5 +36,6 @@
   {layout}
   {locationData}
   {noticeData}
+  {priceData}
   {trainingData}
   {typeData} />
