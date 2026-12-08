@@ -228,9 +228,9 @@
   let byDay: { [key: string]: Training[] } = $derived(trainingData.reduce(processTrainings, {})),
     noticesMapped = $derived(processNotices())
 
-  $inspect('BD', byDay)
-  $inspect('TN', trainingNotices)
-  $inspect('NM', noticesMapped)
+  // $inspect('BD', byDay)
+  // $inspect('TN', trainingNotices)
+  // $inspect('NM', noticesMapped)
 </script>
 <div class="trainingContainer">
   {#each days as day}

@@ -185,6 +185,7 @@
 <!-- Footer -->
 <footer class="footer">
   <div class="container">
+  <img alt="Axe da Ilha logo for the footer" class="footer-logo" src="img/footer-logo.png" />
     <div class="social-links">
       {#each socialData as socialLink}
         <a href={socialLink?.data?.cta?.iv?.link} target="_blank">

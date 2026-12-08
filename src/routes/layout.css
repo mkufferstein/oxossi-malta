@@ -1,16 +1,15 @@
 :root {
   --primary-color           : #FFD700;
   --secondary-color         : #388E3C;
-  --dark-secondary-color    : #144700;
-  --light-secondary-color   : #237803;
+  --secondary-color-dark    : #144700;
+  --secondary-color-light   : #237803;
+  --secondary-color-bg      : #EFF8E8;
   --accent-color            : #0D47A1;
-  --light-accent-color      : #BBDEFB;
-  /* --accent-color            : #5d4037;
-  --light-accent-color      : #795d42; */
+  --accent-color-bg         : #BBDEFB;
   --dark-bg                 : #121212;
   --light-bg                : #FFFBEF;
-  --light-highlight         : #FFF;
   --light-bg-rgb            : 255, 251, 239;
+  --light-highlight         : #FFF;
   --dark-text               : #121212;
   --dark-text-rgb           : 18, 18, 18;
   --light-text              : #FFFBEF;
@@ -57,7 +56,7 @@ h1 {
 /* Navigation */
 .navbar {
   background-color          : var(--light-bg);
-  border-bottom             : .25rem solid var(--accent-color);
+  border-bottom             : .0625rem solid var(--accent-color);
   padding                   : 1rem 0;
   position                  : fixed;
   top                       : 0;
@@ -178,8 +177,14 @@ a.secondary, a.secondary:visited {
 .footer {
   background-color          : var(--accent-color);
   color                     : var(--light-text);
+  margin-top                : 5rem;
   padding                   : 1.875rem 0;
   text-align                : center;
+}
+
+.footer-logo {
+  margin-top                : -12rem;
+  max-width                 : 100%;
 }
 
 .social-links {
@@ -238,7 +243,7 @@ a.secondary, a.secondary:visited {
 
 /* Notice Slider */
 .notice-slider {
-  background-color          : var(--light-accent-color);
+  background-color          : var(--accent-color-bg);
   border-bottom             : .25rem solid var(--accent-color);
   overflow                  : hidden;
   padding                   : 0 0 .5rem;
