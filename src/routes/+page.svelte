@@ -11,12 +11,6 @@
   } from '$lib/layout/index'
 
   import {
-    Calendar,
-  } from '$lib/component/calendar/index.js'
-
-  import PriceList from '$lib/component/price-list/price-list.svelte'
-
-  import {
     locale,
   } from '$lib/locale/index.js'
 
@@ -33,5 +27,4 @@
 </script>
 
 <Seo schema={organizationSchema(locationData)} settings={seo} />
-<!-- <Calendar /> -->
 <Layout {layout} {priceData} {typeData}/>

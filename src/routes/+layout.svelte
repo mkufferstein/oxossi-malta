@@ -6,6 +6,10 @@
   import favicon from '$lib/assets/favicon.svg';
 
   import {
+    HeaderNotices,
+  } from '$lib/component/index.js'
+
+  import {
     modal,
   } from '$lib/modal/index.js'
 
@@ -18,11 +22,7 @@
     socialData
   } = data
 
-  let isMenuOpen: boolean = $state(false),
-    currentNoticeIndex: number = $state(0),
-    interval: number = $state(0),
-    startX: number = 0,
-    endX: number = 0
+  let isMenuOpen: boolean = $state(false)
 
   let classList : string[] = $derived.by(() => {
     const classList = ['hamburger']
@@ -38,81 +38,6 @@
   const closeModal = () => {
     modal.clear()
   }
-
-  const navigateNotice = (direction: number) => {
-    if (!headerNotices || headerNotices.length <= 1) return;
-    
-    if (direction === 1) {
-      // Next notice
-      currentNoticeIndex = (currentNoticeIndex + 1) % headerNotices.length;
-    } else {
-      // Previous notice
-      currentNoticeIndex = (currentNoticeIndex - 1 + headerNotices.length) % headerNotices.length;
-    }
-  }
-
-  // Handle swipe gestures
-  const handleTouchStart = (e: TouchEvent) => {
-    startX = e.touches[0].clientX;
-  }
-
-  const handleTouchMove = (e: TouchEvent) => {
-    endX = e.touches[0].clientX;
-  }
-
-  const handleTouchEnd = () => {
-    if (!headerNotices || headerNotices.length <= 1) return;
-    
-    const swipeThreshold = 50; // Minimum swipe distance in pixels
-    const diff = startX - endX;
-    
-    if (Math.abs(diff) > swipeThreshold) {
-      if (diff > 0) {
-        // Swipe left - next notice
-        navigateNotice(1);
-      } else {
-        // Swipe right - previous notice
-        navigateNotice(-1);
-      }
-    }
-  }
-
-  // Handle mouse events for desktop swipe simulation
-  const handleMouseDown = (e: MouseEvent) => {
-    startX = e.clientX;
-  }
-
-  const handleMouseMove = (e: MouseEvent) => {
-    endX = e.clientX;
-  }
-
-  const handleMouseUp = () => {
-    if (!headerNotices || headerNotices.length <= 1) return;
-    
-    const swipeThreshold = 50; // Minimum swipe distance in pixels
-    const diff = startX - endX;
-    
-    if (Math.abs(diff) > swipeThreshold) {
-      if (diff > 0) {
-        // Swipe left - next notice
-        navigateNotice(1);
-      } else {
-        // Swipe right - previous notice
-        navigateNotice(-1);
-      }
-    }
-  }
-
-  // Auto-rotate notices every 5 seconds
-  $effect(() => {
-    if (!headerNotices || headerNotices.length <= 1) return;
-    
-    interval = window.setInterval(() => {
-      currentNoticeIndex = (currentNoticeIndex + 1) % headerNotices.length;
-    }, 5000);
-    
-    return () => clearInterval(interval);
-  })
 
   $effect(() => {
     if ($page.url.pathname) {
@@ -143,7 +68,7 @@
         <ul class="nav-links">
             <li><a href="/capoeira-classes-malta">Classes</a></li>
             <li><a href="/axe-da-ilha-2026">1˚ Axe da Ilha Festival</a></li>
-            <li><a href="/workshop">Workshops</a></li>
+            <li><a href="/calendar">Calendar</a></li>
             <li><a href="/about-axe-da-ilha-malta">About</a></li>
             <li><a href="/contact">Contact</a></li>
         </ul>
@@ -155,29 +80,7 @@
 <!-- Main Content -->
 <main class="main">
   {#if headerNotices && headerNotices.length > 0}
-    <div 
-      class="notice-slider"
-      ontouchstart={handleTouchStart}
-      ontouchmove={handleTouchMove}
-      ontouchend={handleTouchEnd}
-      onmousedown={handleMouseDown}
-      onmousemove={handleMouseMove}
-      onmouseup={handleMouseUp}
-      onmouseleave={handleMouseUp}
-    >
-      <div class="notice-content">
-        {headerNotices[currentNoticeIndex]?.data?.title?.iv}
-      </div>
-      {#if headerNotices.length > 1}
-        <div class="notice-dots">
-          {#each headerNotices as _, index}
-            <span class="dot {index === currentNoticeIndex ? 'active' : ''}" 
-                  onclick={() => currentNoticeIndex = index}></span>
-          {/each}
-        </div>
-
-      {/if}
-    </div>
+    <HeaderNotices {headerNotices} />
   {/if}
   {@render children?.()}
 </main>
@@ -199,7 +102,7 @@
           <li><a href="/">Home</a></li>
           <li><a href="/capoeira-classes-malta">Classes</a></li>
           <li><a href="/axe-da-ilha-2026">1˚ Axe da Ilha Festival</a></li>
-          <li><a href="/workshop">Workshops</a></li>
+          <li><a href="/calendar">Calendar</a></li>
           <li><a href="/about-axe-da-ilha-malta">About</a></li>
           <li><a href="/contact">Contact</a></li>
       </ul>

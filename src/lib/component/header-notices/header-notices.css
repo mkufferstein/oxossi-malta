@@ -1,0 +1,44 @@
+
+/* Notice Slider */
+.notice-slider {
+  background-color          : var(--accent-color-bg);
+  border-bottom             : .0625rem solid var(--accent-color);
+  overflow                  : hidden;
+  padding                   : 0 0 .5rem;
+  position                  : relative;
+  text-align                : center;
+  user-select               : none; /* Prevents text selection during swipe */
+}
+
+.notice-content {
+  font-size                 : 1.25rem;
+  font-weight               : bold;
+  margin-bottom             : .5rem;
+  min-height                : 1.25rem; /* Ensures consistent height */
+  transition                : opacity 0.3s ease; /* Smooth transition for content changes */
+}
+
+.notice-dots {
+  display                   : flex;
+  gap                       : 0.5rem;
+  justify-content           : center;
+}
+
+.dot {
+  background-color          : var(--accent-color);
+  border-radius             : 50%;
+  cursor                    : pointer;
+  height                    : .5rem;
+  opacity                   : .5;
+  transition                : background-color 0.3s ease;
+  width                     : .5rem;
+}
+
+.dot.active {
+  opacity                   : 1;
+}
+
+/* Add visual feedback for swipe actions */
+.notice-slider:active {
+  cursor                    : grabbing;
+}

@@ -1,0 +1,1 @@
+export { locationsReducer } from './locations-reducer.js'

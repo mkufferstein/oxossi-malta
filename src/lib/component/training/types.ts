@@ -4,6 +4,10 @@ export interface DayCard {
   notices?: any[];
 }
 
+export interface DaysMapped {
+  [key: string]: DayRawData
+}
+
 export interface DayRawData {
   id: string;
   data: {
@@ -17,6 +21,10 @@ export interface LocationRawData {
   data: {
     name?: { iv: string };
   };
+}
+
+export interface NoticesMapped {
+  [key: string]: NoticeRawData[]
 }
 
 export interface NoticeRawData {
@@ -50,12 +58,16 @@ export interface TrainingRawData {
     repeatsOn?: { iv: string[] };
     date?: { iv: string };
     location?: { iv: string[] };
-    type?: { iv: string[] };
+    type?: { iv: {[key: string]: string }};
     startTime?: { [key: string]: string };
     endTime?: { [key: string]: string };
     title?: { [key: string]: string };
   };
   id: string;
+}
+
+export interface TypesMapped {
+  [key: string]: TypeRawData
 }
 
 export interface TypeRawData {

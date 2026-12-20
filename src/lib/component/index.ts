@@ -1,6 +1,7 @@
 import AssetFolder from './assets-folder/assets-folder.svelte'
 import Calendar from './calendar/calendar.svelte'
 import FaqList from './faq-list/faq-list.svelte'
+import HeaderNotices from './header-notices/header-notices.svelte'
 import HeroBanner from './hero/hero.svelte'
 import Highlights from './highlights/highlights.svelte'
 import Location from './location/location.svelte'
@@ -16,6 +17,7 @@ export {
   AssetFolder,
   Calendar,
   FaqList,
+  HeaderNotices,
   HeroBanner,
   Highlights,
   Location,

@@ -15,8 +15,9 @@ const redirects = new Map<string, string>([
   ['/gentle-power.html', '/capoeira-classes-malta'],
   ['/index.html', '/'],
   ['/schedule', '/capoeira-classes-malta'],
-  ['/workshop.html', '/workshop'],
-  ['/workshops', '/workshop'],
+  ['/workshop.html', '/calendar'],
+  ['/workshops', '/calendar'],
+  ['/workshops', '/calendar'],
 ]);
 
 export async function handle({ event, resolve }) {
