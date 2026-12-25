@@ -1,8 +1,8 @@
 
 /* Notice Slider */
 .notice-slider {
-  background-color          : var(--accent-color-bg);
-  border-bottom             : .0625rem solid var(--accent-color);
+  background-color          : var(--accent-color);
+  /* border-bottom             : .0625rem solid var(--accent-color); */
   overflow                  : hidden;
   padding                   : 0 0 .5rem;
   position                  : relative;
@@ -11,11 +11,13 @@
 }
 
 .notice-content {
-  font-size                 : 1.25rem;
-  font-weight               : bold;
-  margin-bottom             : .5rem;
+  color                     : var(--light-highlight);
+  margin                    : 0 .25rem .5rem;
   min-height                : 1.25rem; /* Ensures consistent height */
+  overflow                  : hidden;
+  text-overflow             : ellipsis;
   transition                : opacity 0.3s ease; /* Smooth transition for content changes */
+  white-space               : nowrap;
 }
 
 .notice-dots {
@@ -26,16 +28,16 @@
 
 .dot {
   background-color          : var(--accent-color);
+  border                    : .0625rem solid var(--light-highlight);
   border-radius             : 50%;
   cursor                    : pointer;
   height                    : .5rem;
-  opacity                   : .5;
   transition                : background-color 0.3s ease;
   width                     : .5rem;
 }
 
 .dot.active {
-  opacity                   : 1;
+  background-color          : var(--light-highlight);
 }
 
 /* Add visual feedback for swipe actions */

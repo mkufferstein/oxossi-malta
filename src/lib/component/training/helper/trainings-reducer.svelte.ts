@@ -27,8 +27,6 @@ export function prepareTrainingsReducer (
 ) {
   return (aggregator: {[key: string] : Training[]}, currentTraining: TrainingRawData) =>  {
     const currentDate = new Date()
-    const sevenDaysFromNow = new Date()
-    sevenDaysFromNow.setDate(currentDate.getDate() + 7)
 
     // Handle potential undefined values
     const dateValue = currentTraining?.data?.date?.iv,
@@ -78,7 +76,18 @@ export function prepareTrainingsReducer (
       if (trainingDate) {
         return isNoticeValidForDate(notice, trainingDate)
       }
-      return true
+
+      if (!day
+        || days.indexOf(day) === -1) {
+        return false
+      }
+
+      const currentDay = currentDate.getDay(),
+        targetDay = days.indexOf(day),
+        targetDate = new Date()
+      
+      targetDate.setDate(currentDate.getDate() + (targetDay - currentDay + 8) % 7)
+      return isNoticeValidForDate(notice, targetDate)
     })
     
     if (validNotices.length > 0) {
